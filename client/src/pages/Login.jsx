@@ -59,9 +59,9 @@ const Login = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-yellow-50 via-white to-amber-50 flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
-        {/* Login Card */}
+      
         <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border border-yellow-100">
-          {/* Yellow Header */}
+         
           <div className="bg-gradient-to-r from-yellow-400 to-amber-500 px-8 py-10 text-center">
             <h1 className="text-4xl font-extrabold text-white tracking-tight">
               Welcome Back
@@ -71,9 +71,9 @@ const Login = () => {
             </p>
           </div>
 
-          {/* Form */}
+          
           <form onSubmit={handleSubmit} className="p-8 space-y-6">
-            {/* Email Field */}
+            
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
                 Email Address
@@ -92,7 +92,7 @@ const Login = () => {
               )}
             </div>
 
-            {/* Password Field */}
+           
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
                 Password
@@ -119,7 +119,7 @@ const Login = () => {
               Login
             </button>
 
-            {/* Links */}
+           
             <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm mt-6">
               <Link
                 to="/forgot-password"

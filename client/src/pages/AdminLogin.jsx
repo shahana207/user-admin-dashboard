@@ -1,8 +1,9 @@
-// src/pages/AdminLogin.jsx
+
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import adminApi from '../services/adminApi'
 
 const AdminLogin = () => {
   const [email, setEmail] = useState("");
@@ -12,10 +13,10 @@ const AdminLogin = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    const formData = { email, password }; // Fixed: was missing formData definition
+    const formData = { email, password }; 
     
     try {
-      const res = await axios.post(
+      const res = await adminApi.post(
   "http://localhost:5000/api/admin/login",
   formData,
   {
@@ -35,7 +36,7 @@ const AdminLogin = () => {
       <div className="w-full max-w-md">
         {/* Login Card */}
         <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border border-yellow-100">
-          {/* Yellow Header */}
+         
           <div className="bg-gradient-to-r from-yellow-400 to-amber-500 px-8 py-10 text-center">
             <h1 className="text-4xl font-extrabold text-white tracking-tight">
               Admin Login
@@ -85,7 +86,7 @@ const AdminLogin = () => {
               Login to Dashboard
             </button>
 
-            {/* Optional subtle footer note */}
+            
             <p className="text-center text-sm text-gray-500 mt-6">
               Secure access for administrators only
             </p>

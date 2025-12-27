@@ -34,7 +34,7 @@ const Register = () => {
         password,
       });
 
-      // Replace alert with better feedback (you can use toast later)
+      
       alert(res.data.message || "Registration successful!");
       navigate("/");
     } catch (err) {
@@ -55,13 +55,12 @@ const Register = () => {
                 <User className="w-9 h-9" />
                 Create Account
               </h1>
-              <p className="mt-2 text-amber-100">Join us today – it's quick and easy!</p>
+              <p className="mt-2 text-amber-100">Register Now and Explore</p>
             </div>
           </div>
 
-          {/* Form Body */}
           <form onSubmit={handleSubmit} className="px-8 py-10 space-y-6">
-            {/* Name Field */}
+           
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
                 Full Name
@@ -83,7 +82,6 @@ const Register = () => {
               )}
             </div>
 
-            {/* Email Field */}
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
                 Email Address
@@ -105,7 +103,7 @@ const Register = () => {
               )}
             </div>
 
-            {/* Password Field */}
+           
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
                 Password
@@ -127,7 +125,6 @@ const Register = () => {
               )}
             </div>
 
-            {/* Submit Button */}
             <button
               type="submit"
               className="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold py-4 rounded-xl hover:from-amber-600 hover:to-orange-600 transition shadow-lg transform hover:scale-105 flex items-center justify-center gap-2"
@@ -137,7 +134,6 @@ const Register = () => {
             </button>
           </form>
 
-          {/* Footer Link */}
           <div className="px-8 pb-8 text-center">
             <p className="text-sm text-gray-600">
               Already have an account?{" "}
@@ -151,7 +147,6 @@ const Register = () => {
           </div>
         </div>
 
-        {/* Subtle Footer Note */}
         <p className="mt-8 text-center text-xs text-gray-500">
           By registering, you agree to our Terms and Privacy Policy.
         </p>

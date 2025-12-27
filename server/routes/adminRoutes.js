@@ -19,10 +19,10 @@ const adminOnly = (req, res, next) => {
   next();
 };
 
-// ✅ Admin login
+// Admin login
 router.post("/login", loginAdmin);
 
-// ✅ User management
+// User management
 router.get("/users", protect, adminOnly, getAllUsers);
 router.put("/users/:id", protect, adminOnly, updateUser);
 router.delete("/users/:id", protect, adminOnly, deleteUser);

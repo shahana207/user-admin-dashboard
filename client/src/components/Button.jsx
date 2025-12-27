@@ -1,4 +1,4 @@
-// src/components/Button.jsx
+
 import { useNavigate } from "react-router-dom";
 
 const Button = ({ children, onClick, className, logout = false }) => {
@@ -6,8 +6,8 @@ const Button = ({ children, onClick, className, logout = false }) => {
 
   const handleClick = () => {
     if (logout) {
-      localStorage.removeItem("token"); // remove JWT
-      navigate("/"); // redirect to login
+      localStorage.removeItem("token"); 
+      navigate("/");
     } else if (onClick) {
       onClick();
     }

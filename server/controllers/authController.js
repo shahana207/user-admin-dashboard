@@ -26,6 +26,12 @@ exports.loginUser = async (req, res) => {
   const user = await User.findOne({ email: email.toLowerCase() });
   if (!user) return res.status(400).json({ message: "Invalid credentials" });
 
+  if (user.blocked) {
+    console.log('Blocked')
+    return res.status(403).json({ message: "Your account is blocked. Contact admin." });
+    
+  }
+
   const isMatch = await bcrypt.compare(password, user.password);
   if (!isMatch) return res.status(400).json({ message: "Invalid credentials" });
 

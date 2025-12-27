@@ -10,11 +10,11 @@ const {
   removeProfileImage,
 } = require("../controllers/authController");
 
-// Auth routes
+// Auth routesss
 router.post("/register", registerUser);
 router.post("/login", loginUser);
 
-// Protected routes (user must be logged in)
+// Protected routes user must be logged in...
 router.get("/profile", protect, getProfile);
 router.put("/profile", protect, upload.single("profileImage"), updateProfile);
 router.put("/profile/remove-image", protect, removeProfileImage);

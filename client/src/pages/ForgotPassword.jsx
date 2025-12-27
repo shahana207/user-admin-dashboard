@@ -1,4 +1,4 @@
-// src/pages/ForgotPassword.jsx
+
 import { useNavigate } from "react-router-dom";
 import { Mail, ArrowLeft, UserPlus } from "lucide-react";
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
 import { toast } from "react-toastify";
+import adminApi from '../services/adminApi'
 
 const AdminDashboard = () => {
   const [users, setUsers] = useState([]);
@@ -21,12 +22,12 @@ const AdminDashboard = () => {
       return;
     }
 
-    const res = await api.get("/admin/users", {
+    const res = await adminApi.get("/admin/users", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
-    setUsers(res.data.users); // make sure you access the 'users' array
+    setUsers(res.data.users); 
   } catch (err) {
     toast.error(err.response?.data?.message || "Failed to fetch users");
   }
@@ -41,7 +42,7 @@ const AdminDashboard = () => {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this user?")) return;
     try {
-      await api.delete(`/admin/users/${id}`);
+      await adminApi.delete(`/admin/users/${id}`);
       toast.success("User deleted successfully");
       setUsers(users.filter((u) => u._id !== id));
     } catch (err) {
@@ -49,10 +50,18 @@ const AdminDashboard = () => {
     }
   };
 
+  // Logout Admin
+  const handleLogout = () => {
+  localStorage.removeItem("adminToken");
+  toast.success("Logged out successfully!");
+  window.location.href = "/admin/login"; 
+};
+
+
   // Block/Unblock user
  const handleBlock = async (id) => {
   try {
-    const res = await api.put(`/admin/users/${id}/block`);
+    const res = await adminApi.put(`/admin/users/${id}/block`);
     toast.success(res.data.message);
 
     setUsers((prev) =>
@@ -76,7 +85,7 @@ const AdminDashboard = () => {
   const handleEditSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await api.put(`/admin/users/${editUser._id}`, {
+      const res = await adminApi.put(`/admin/users/${editUser._id}`, {
         name: editName,
         email: editEmail,
       });
@@ -111,14 +120,25 @@ const paginatedUsers = filteredUsers.slice(
     <div className="min-h-screen bg-gradient-to-br from-yellow-50 via-white to-amber-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-5xl font-extrabold text-gray-800 mb-4 tracking-tight">
-            Admin Dashboard
-          </h1>
-          <p className="text-xl text-gray-600">
-            Manage users with a bright and modern touch
-          </p>
-        </div>
+     
+     
+<button
+  onClick={handleLogout}
+  className="absolute top-4 right-4 px-6 py-3 rounded-xl font-semibold text-white bg-red-500 hover:bg-red-600 transition"
+>
+  Logout
+</button>
+
+
+<div className="text-center mb-12">
+  <h1 className="text-5xl font-extrabold text-gray-800 mb-4 tracking-tight">
+    Admin Dashboard
+  </h1>
+  <p className="text-xl text-gray-600">
+    Manage users 
+  </p>
+</div>
+
 
         {/* Search Bar */}
         <div className="max-w-2xl mx-auto mb-10">
@@ -248,7 +268,7 @@ const paginatedUsers = filteredUsers.slice(
         </div>
       </div>
 
-      {/* Edit Modal - Yellow Accent */}
+      {/* Edit Modal  */}
       {editUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-md px-4">
           <div className="w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden transform transition-all scale-100">

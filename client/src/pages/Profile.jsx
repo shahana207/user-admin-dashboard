@@ -81,7 +81,7 @@ const Profile = () => {
       <div className="w-full max-w-md">
         <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border border-amber-100">
 
-          {/* Header with Yellow Gradient */}
+          {/* Header */}
           <div className="bg-gradient-to-r from-amber-500 to-orange-500 px-8 py-10 text-white relative">
             <div className="absolute inset-0 bg-black opacity-10"></div>
             <div className="relative z-10 text-center">
@@ -93,7 +93,7 @@ const Profile = () => {
             </div>
           </div>
 
-          {/* Body */}
+         
           <div className="px-8 py-10 space-y-8">
 
             {/* Profile Image Section */}
@@ -111,7 +111,7 @@ const Profile = () => {
                   </div>
                 )}
 
-                {/* Camera Overlay */}
+               
                 <label className="absolute inset-0 rounded-full bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition cursor-pointer">
                   <Camera className="w-8 h-8 text-white" />
                   <input
@@ -126,7 +126,7 @@ const Profile = () => {
               <p className="mt-4 text-sm text-gray-500">Click to change photo</p>
             </div>
 
-            {/* Name Edit Section */}
+            {/* Name Edit */}
             <div className="space-y-3">
               <label className="block text-sm font-semibold text-gray-700">Your Name</label>
               <div className="flex items-center gap-3">
@@ -183,7 +183,7 @@ const Profile = () => {
           </div>
         </div>
 
-        {/* Footer Note */}
+        {/* Footer  */}
         <p className="mt-8 text-center text-sm text-gray-600">
           Keep your profile updated for the best experience!
         </p>
